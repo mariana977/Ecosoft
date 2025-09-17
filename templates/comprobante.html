@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Comprobante de Pedido</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>✅ Comprobante de Pedido</h1>
+  </header>
+
+  <section>
+    <h2>📋 Detalles de la Factura</h2>
+    <div class="detalle">
+      <p><strong>ID Factura:</strong> {{ factura.id_factura }}</p>
+      <p><strong>Cliente:</strong> {{ usuario.nombre }}</p>
+      <p><strong>Fecha:</strong> {{ factura.fecha }}</p>
+      <p><strong>Precio por Kg:</strong> ${{ factura.precio_por_kg }}</p>
+      <p><strong>Dirección:</strong> {{ factura.direccion }}</p>
+      <p class="total">💲 Total a pagar: ${{ factura.total }}</p>
+    </div>
+  </section>
+
+  <footer>
+    <a href="{{ url_for('home') }}">⬅️ Volver al Panel</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Cliente</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🌱 Bienvenido {{ usuario.nombre }} (Cliente)</h1>
+    <nav>
+      <ul>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#materiales">Materiales</a></li>
+        <li><a href="#pedido">Hacer Pedido</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a href="{{ url_for('logout') }}">Cerrar Sesión</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Nosotros -->
+  <section id="nosotros">
+    <h2>🏢 Sobre Nosotros</h2>
+    <p>
+      En <b>Ecosoft</b> trabajamos para promover el reciclaje responsable.  
+      Conectamos a clientes, proveedores y empleados para que el proceso de recolección sea ágil y transparente.
+    </p>
+  </section>
+
+  <!-- Materiales -->
+  <section id="materiales">
+    <h2>♻️ Materiales Disponibles</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Precio por Kg</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Plástico</td><td>$2000</td></tr>
+        <tr><td>Cartón</td><td>$1500</td></tr>
+        <tr><td>Vidrio</td><td>$1000</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+ <section id="pedido">
+  <h2>📝 Realizar Pedido</h2>
+  <form action="{{ url_for('pedido') }}" method="POST" oninput="calcularTotal()">
+    <label for="tipo_mt">Tipo de material:</label>
+    <select name="tipo_mt" id="tipo_mt" required>
+      <option value="Plástico" data-precio="2000">Plástico ($2000/kg)</option>
+      <option value="Cartón" data-precio="1500">Cartón ($1500/kg)</option>
+      <option value="Vidrio" data-precio="1000">Vidrio ($1000/kg)</option>
+    </select>
+
+    <label for="cantidad">Cantidad (Kg):</label>
+    <input type="number" name="cantidad" id="cantidad" min="1" required>
+
+    <label for="metodo_pago">Método de Pago:</label>
+    <select name="metodo_pago" required>
+      <option value="Efectivo">Efectivo</option>
+      <option value="Transferencia">Transferencia</option>
+      <option value="Tarjeta">Tarjeta</option>
+    </select>
+
+    <!-- Campo visible del total -->
+    <p><strong>Total a pagar: $<span id="total">0</span></strong></p>
+
+    <!-- Campo oculto para enviar el total al servidor -->
+    <input type="hidden" name="total" id="total_input">
+
+    <button type="submit">Realizar Pedido</button>
+  </form>
+</section>
+
+<script>
+function calcularTotal() {
+  const tipo = document.getElementById("tipo_material");
+  const precio = parseInt(tipo.options[tipo.selectedIndex].getAttribute("data-precio"));
+  const cantidad = parseInt(document.getElementById("cantidad").value) || 0;
+  const total = precio * cantidad;
+
+  // Mostrar al usuario
+  document.getElementById("total").innerText = total;
+
+  // Guardar en input oculto para enviar al backend
+  document.getElementById("total_input").value = total;
+}
+</script>
+>
+
+  <!-- Horarios -->
+  <section id="horarios">
+    <h2>🕒 Horarios de Atención</h2>
+    <p>Lunes a Viernes: 8:00 AM - 6:00 PM</p>
+    <p>Sábados: 9:00 AM - 2:00 PM</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Ecosoft</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel de Empleados - DyM Reciclaje</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f5f5f5;
+    }
+    header {
+      background: #2c3e50; color: white;
+      padding: 1rem; text-align: center;
+    }
+    header h1 { margin: 0; }
+    nav ul {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; justify-content: center;
+      background: #34495e;
+    }
+    nav ul li { margin: 0 15px; }
+    nav ul li a {
+      color: white; text-decoration: none;
+      padding: 10px; display: block;
+    }
+    nav ul li a:hover { background: #1abc9c; border-radius: 5px; }
+    section {
+      background: white;
+      margin: 20px auto; padding: 20px;
+      max-width: 1200px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%; border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px; text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    th { background: #1abc9c; color: white; }
+    tr:hover { background: #f0f0f0; }
+    footer {
+      text-align: center; padding: 15px;
+      background: #2c3e50; color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>👷 Bienvenido {{ usuario.nombre }} (Empleado)</h1>
+  </header>
+
+  <!-- Menú de navegación -->
+  <nav>
+    <ul>
+      <li><a href="#pedidos">📋 Pedidos</a></li>
+      <li><a href="#materiales">♻️ Materiales</a></li>
+      <li><a href="#facturas">💰 Facturas</a></li>
+      <li><a href="#clientes">👥 Clientes</a></li>
+      <li><a href="{{ url_for('logout') }}">🚪 Cerrar Sesión</a></li>
+    </ul>
+  </nav>
+
+  <!-- Pedidos -->
+  <section id="pedidos">
+    <h2>📦 Pedidos de Clientes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID Pedido</th>
+          <th>Cliente</th>
+          <th>Material</th>
+          <th>Cantidad</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in pedidos %}
+        <tr>
+          <td>{{ p.id_pedido }}</td>
+          <td>{{ p.cliente }}</td>
+          <td>{{ p.tipo_mt }}</td>
+          <td>{{ p.cantidad_material }}</td>
+          <td>{{ p.fecha_pedido }}</td>
+          <td>{{ p.estado }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Materiales -->
+  <section id="materiales">
+    <h2>♻️ Materiales Disponibles</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID Material</th>
+          <th>Tipo</th>
+          <th>Precio por Kg</th>
+          <th>Stock</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in materiales %}
+        <tr>
+          <td>{{ m.id_material }}</td>
+          <td>{{ m.tipo }}</td>
+          <td>${{ m.precio_por_kg }}</td>
+          <td>{{ m.stock }} Kg</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Facturas -->
+  <section id="facturas">
+    <h2>💰 Facturas Generadas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID Factura</th>
+          <th>Cliente</th>
+          <th>Fecha</th>
+          <th>Total</th>
+          <th>Dirección</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in facturas %}
+        <tr>
+          <td>{{ f.id_factura }}</td>
+          <td>{{ f.cliente }}</td>
+          <td>{{ f.fecha }}</td>
+          <td>${{ f.total }}</td>
+          <td>{{ f.direccion }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Clientes -->
+  <section id="clientes">
+    <h2>👥 Lista de Clientes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID Cliente</th>
+          <th>Nombre</th>
+          <th>Teléfono</th>
+          <th>Dirección</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in clientes %}
+        <tr>
+          <td>{{ c.id_cliente }}</td>
+          <td>{{ c.nombre }} {{ c.apellido }}</td>
+          <td>{{ c.telefono }}</td>
+          <td>{{ c.direccion }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 DyM Reciclaje - Panel de Empleados</p>
+  </footer>
+</body>
+</html>
+

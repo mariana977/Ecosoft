@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Hacer Pedido</title>
+    <script>
+        function calcularTotal() {
+            let material = document.getElementById("tipo_material");
+            let precio = parseFloat(material.options[material.selectedIndex].getAttribute("data-precio"));
+            let cantidad = parseInt(document.getElementById("cantidad_material").value) || 0;
+
+            let total = precio * cantidad;
+            document.getElementById("total").value = total;
+        }
+    </script>
+</head>
+<body>
+    <h2>Hacer Pedido</h2>
+
+    <form action="{{ url_for('pedido') }}" method="POST">
+        <!-- Material -->
+        <label for="tipo_material">Material:</label>
+        <select name="tipo_material" id="tipo_material" onchange="calcularTotal()" required>
+            <option value="">-- Selecciona --</option>
+            <option value="Plástico" data-precio="2000">Plástico - $2000 por kg</option>
+            <option value="Cartón" data-precio="1500">Cartón - $1500 por kg</option>
+            <option value="Vidrio" data-precio="1000">Vidrio - $1000 por kg</option>
+        </select>
+        <br><br>
+
+        <!-- Cantidad -->
+        <label for="cantidad_material">Cantidad (kg):</label>
+        <input type="number" name="cantidad_material" id="cantidad_material" min="1" oninput="calcularTotal()" required>
+        <br><br>
+
+        <!-- Dirección -->
+        <label for="direccion">Dirección de entrega:</label>
+        <input type="text" name="direccion" id="direccion" placeholder="Ej: Calle 123 #45-67" required>
+        <br><br>
+
+        <!-- Método de pago -->
+        <label for="metodo_pago">Método de Pago:</label>
+        <select name="metodo_pago" id="metodo_pago" required>
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia">Transferencia</option>
+        </select>
+        <br><br>
+
+        <!-- Total -->
+        <label for="total">Total a pagar:</label>
+        <input type="text" name="total" id="total" readonly>
+        <br><br>
+
+        <button type="submit">Realizar Pedido</button>
+    </form>
+</body>
+</html>
